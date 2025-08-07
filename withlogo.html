@@ -1,0 +1,2316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Step Pediatric Wellness</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #334155;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .section-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+        }
+        .question-group {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+        .question-group-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 1rem;
+        }
+        .form-field {
+            margin-bottom: 1rem;
+        }
+        .form-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+        .form-input, .form-select {
+            width: 100%;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 1rem;
+            color: #334155;
+            background-color: #ffffff;
+            transition: border-color 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        }
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+        .question-item {
+            margin-bottom: 1rem;
+            border: 1px solid transparent; /* default border */
+        }
+        .question-label {
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+        .likert-options {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap; /* Allow wrapping on small screens */
+        }
+        .likert-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 0.5rem 0.75rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            transition: all 0.2s ease-in-out;
+        }
+        .likert-option:hover {
+            background-color: #e0f2fe;
+            border-color: #38bdf8;
+        }
+        .likert-option input[type="radio"]:checked + span {
+            font-weight: 600;
+            color: #0ea5e9;
+        }
+        .likert-option input[type="radio"]:checked {
+            accent-color: #0ea5e9;
+        }
+        .submit-button {
+            background-color: #22c55e;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            border: none;
+            width: 100%;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .submit-button:hover {
+            background-color: #16a34a;
+        }
+        .results-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #ecfdf5;
+            border-radius: 8px;
+            border: 1px solid #a7f3d0;
+            color: #065f46;
+        }
+        .results-section h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #047857;
+        }
+        .results-section .category-section {
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .results-section .category-section h4 {
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 0.75rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+        .results-section .category-section p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+        .result-item {
+            margin-bottom: 0.75rem;
+        }
+        .result-score {
+            font-weight: 600;
+            color: #059669;
+        }
+        .result-interpretation {
+            font-style: italic;
+            color: #065f46;
+        }
+        .error-message {
+            color: #ef4444;
+            background-color: #fee2e2;
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 1px solid #f87171;
+        }
+        .user-id-display {
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background-color: #e0f7fa;
+            border-radius: 8px;
+            border: 1px solid #b2ebf2;
+            color: #00796b;
+            font-size: 0.875rem;
+            word-break: break-all; /* Ensures long IDs wrap */
+        }
+        .grid-cols-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.5rem;
+        }
+        .print-button {
+            background-color: #0ea5e9;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            border: none;
+            width: 100%;
+            margin-top: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .print-button:hover {
+            background-color: #0284c7;
+        }
+        /* Styles for highlighting unanswered fields */
+        .border-red-500 {
+            border-color: #ef4444 !important;
+        }
+        .text-red-600 {
+            color: #dc2626 !important;
+        }
+        /* Styles for print only */
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            .container, .container * {
+                visibility: visible;
+            }
+            .container {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                box-shadow: none;
+                border-radius: 0;
+                background-color: #ffffff;
+            }
+            .print-button, .submit-button, .form-intro, .hide-on-print {
+                display: none !important;
+            }
+            /* Ensure styles for results section are visible */
+            .results-section {
+                background-color: #ffffff !important;
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .results-section h3, .results-section h4, .results-section p, .result-item {
+                color: #334155 !important;
+            }
+            .result-score, .result-interpretation {
+                color: #334155 !important;
+            }
+            /* Ensure form fields are not printed */
+            form {
+                display: none !important;
+            }
+            .scoring-interpretation {
+                display: block !important;
+                visibility: visible !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+        @media (max-width: 640px) {
+            .container {
+                margin: 1rem;
+                padding: 1rem;
+            }
+            .likert-options {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .likert-option {
+                width: 100%;
+            }
+            .grid-cols-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* New styles for the landing page */
+        .landing-page {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            position: relative; /* For positioning the hamburger menu */
+        }
+        .landing-hero {
+            background-color: #4338ca;
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .landing-hero h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .landing-hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .cta-button {
+            background-color: #22c55e;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease-in-out;
+            border: none;
+            display: inline-block;
+        }
+        .cta-button:hover {
+            background-color: #16a34a;
+        }
+        .content-section {
+            padding: 2rem 0;
+        }
+        .content-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 0.75rem;
+        }
+        .program-list {
+            margin-left: 1.5rem;
+        }
+        .program-list li {
+            margin-bottom: 0.75rem;
+        }
+        .faq-item {
+            margin-bottom: 1rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+        }
+        .faq-question {
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem 1rem;
+            background-color: #f8fafc;
+            border-radius: 6px;
+            width: 100%;
+            text-align: left;
+        }
+        .faq-question:hover {
+            background-color: #f1f5f9;
+        }
+        .faq-content {
+            padding: 0 1rem;
+            background-color: #f1f5f9;
+            border-bottom-left-radius: 6px;
+            border-bottom-right-radius: 6px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out, padding 0.3s ease-in-out;
+        }
+        .faq-content.open {
+            padding: 1rem;
+            max-height: 500px; /* Adjust this value if needed to fit the longest answer */
+        }
+        .faq-arrow {
+            transition: transform 0.3s ease-in-out;
+        }
+        .faq-question.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+        
+        /* Modal styles */
+        .modal {
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+        .modal-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #1e293b;
+        }
+        .modal-content .form-field {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .modal-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: flex-end;
+        }
+        .modal-buttons button {
+            width: auto;
+        }
+        .password-container {
+            position: relative;
+        }
+        .password-container .form-input {
+            padding-right: 2.5rem; /* Make space for the icon */
+        }
+        .password-container .toggle-password {
+            position: absolute;
+            right: 0.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            color: #64748b;
+        }
+        
+        /* Hamburger menu styles */
+        .hamburger-menu {
+            position: fixed;
+            top: 1.5rem;
+            right: 2rem;
+            cursor: pointer;
+            z-index: 2000;
+        }
+        .hamburger-icon {
+            width: 2rem;
+            height: 2rem;
+            color: #4338ca;
+        }
+        .nav-menu {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 250px;
+            height: 100%;
+            background-color: #4338ca;
+            color: white;
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+            padding: 2rem;
+            z-index: 1500;
+        }
+        .nav-menu.open {
+            transform: translateX(0);
+        }
+        .nav-menu ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 4rem;
+        }
+        .nav-menu a {
+            font-size: 1.25rem;
+            font-weight: 600;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background-color 0.2s ease-in-out;
+        }
+        .nav-menu a:hover {
+            background-color: #22c55e;
+        }
+        .close-menu-icon {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 2rem;
+            height: 2rem;
+            cursor: pointer;
+            color: white;
+        }
+        /* Make content inert when menu is open */
+        .content-container.menu-open {
+            pointer-events: none;
+            filter: blur(2px);
+        }
+
+        /* Updated footer styles */
+        .footer {
+            background-color: #4338ca;
+            color: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .footer h3 {
+            color: #ffffff;
+        }
+        .footer a {
+            color: #cbd5e1;
+            transition: color 0.2s ease-in-out;
+        }
+        .footer a:hover {
+            color: #22c55e;
+        }
+        .footer .border-t-2 {
+            border-color: #6366f1;
+        }
+
+        /* CSS for red text */
+        .text-red-600 {
+            color: #dc2626;
+        }
+    </style>
+</head>
+<body>
+    <div id="landingPage" class="container relative">
+        <div class="hamburger-menu" id="hamburgerMenu">
+            <svg class="hamburger-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+        </div>
+
+        <nav id="navMenu" class="nav-menu">
+            <svg class="close-menu-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" id="closeMenu">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+            <ul>
+                <li><a href="#landingPage">Home</a></li>
+                <li><a href="#about-us">About Us</a></li>
+                <li><a href="#our-programs">Our Programs</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#contact-us">Contact Us</a></li>
+            </ul>
+        </nav>
+
+        <header class="text-center py-8">
+            <img src="vectorised-image.png" alt="First Step Pediatric Wellness Logo" class="mx-auto h-32 mb-4">
+            <h1 class="text-5xl font-bold text-gray-900">First Step Pediatric Wellness</h1>
+            <p class="text-xl text-gray-600 mt-4">Empowering schools to raise healthier, happier, and stronger students.</p>
+        </header>
+
+        <section class="landing-hero">
+            <h1>Get Your First Step Pediatric Wellness Certificate Now</h1>
+            <p>Access our comprehensive wellness assessment to understand and support your child's holistic development.</p>
+            <button id="getCertificateBtn" class="cta-button">Begin Assessment</button>
+        </section>
+
+        <section id="about-us" class="content-section">
+            <h2>About Us</h2>
+            <p class="mb-4">At First Step Pediatric Wellness, our mission is to empower schools to raise healthier, happier, and stronger students. We believe that a child's well-being is the cornerstone of academic success, emotional resilience, and lifelong achievement. We partner with schools to integrate science-backed, non-invasive pediatric health and developmental programs directly into the school day. This approach transforms classrooms into environments that prioritize holistic wellness and proactive care.</p>
+            <p class="mb-4">Our program is built on a rigorous research initiative led by our Co-founder, Ngamnui Wangsa, the pediatric health expert. The research was conducted through the Pediatric Division at MS Ramaiah Institute of Nursing Education and Research. It was trial-based and conducted in real-world school environments to ensure practical relevance and immediate applicability. Published findings from this research form the scientific backbone of our program, which we continually update based on ongoing research and emerging evidence to maintain its effectiveness.</p>
+            <p class="mb-4">Recognizing the importance of equitable access, we provide our full program at no cost to students from economically disadvantaged backgrounds. Our commitment to child wellness extends beyond our partner schools through a number of social impact initiatives. These include an annual scholarship test for students in Classes 1-10, monthly donations of nutritious food and school supplies to government schools, orphanages, and underprivileged children, and targeted wellness workshops for underprivileged youth.</p>
+        </section>
+
+        <section id="our-programs" class="content-section">
+            <h2>Our Programs</h2>
+            <p class="text-lg font-semibold mb-4">Our comprehensive program is designed to support the holistic development of students.</p>
+            
+            <h3 class="text-xl font-bold mt-6 mb-2">For Students:</h3>
+            <ul class="list-disc program-list">
+                <li><span class="font-bold">Quarterly Pediatric Wellness Checkups:</span> Individualized wellness reports and certificates are provided three times annually, similar to academic report cards.</li>
+                <li><span class="font-bold">Wellness Seminars:</span> Interactive, age-appropriate sessions cover health, hygiene, and emotional resilience.</li>
+                <li><span class="font-bold">Child Movement & Posture Sessions:</span> Engaging physical activities promote correct posture and fitness.</li>
+                <li><span class="font-bold">Sleep & Screen Behavior Assessments:</span> These evaluations encourage healthy habits by assessing screen time, sleep quality, and blue light exposure.</li>
+                <li><span class="font-bold">Exercise Workshops:</span> We design and deliver personalized fitness plans tailored to each student's individual needs and goals.</li>
+                <li><span class="font-bold">Health & Hygiene Coaching:</span> We offer support for developing consistent, healthy daily routines.</li>
+                <li><span class="font-bold">Awareness & Safety Training Workshops:</span> These workshops focus on personal boundaries, abuse awareness, and harassment prevention for students, teachers, and parents.</li>
+                <li><span class="font-bold">Emotional and Social Wellness Training:</span> Sessions on mindfulness, resilience, social skills, and bullying prevention are available.</li>
+            </ul>
+
+            <h3 class="text-xl font-bold mt-6 mb-2">For Parents:</h3>
+            <ul class="list-disc program-list">
+                <li><span class="font-bold">Annual Parent Seminar:</span> We deliver practical, research-backed parenting guidance.</li>
+                <li><span class="font-bold">Parent Helpline:</span> Parents have direct access to experts for their parenting and health queries.</li>
+                <li><span class="font-bold">Awareness & Safety Training Workshops:</span> These workshops educate parents on safeguarding strategies.</li>
+            </ul>
+        </section>
+
+        <section id="faq" class="content-section">
+            <h2>Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is the annual cost of the program?</span>
+                        <svg class="faq-arrow h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>Our comprehensive wellness program is offered free of charge to students below the poverty line (BPL) and is available to others at an annual fee of ₹3,600 per student. The program includes three health metrics checkups, three validated health reports, three health certificates, access to our research based online assessment tool, over 10 live seminars, webinars, and workshops conducted throughout the year, along with a 24/7 support helpline.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Do you offer support for students from low-income families?</span>
+                        <svg class="faq-arrow h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>Yes, we provide full program access at no cost for students from below-poverty-line (BPL) families. This reflects our belief that every child deserves access to quality wellness services.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How long does a wellness checkup take?</span>
+                        <svg class="faq-arrow h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>Each student's comprehensive wellness checkup session lasts approximately 30 minutes and is conducted three times per academic year.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>Does our school need to provide any additional staff or equipment?</span>
+                        <svg class="faq-arrow h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>No, our team brings all the necessary tools, experts, and resources. Schools do not need to provide any additional staff, space, or equipment.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What is the billing cycle?</span>
+                        <svg class="faq-arrow h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>We offer flexible billing options. You can choose from thrice-yearly payments that align with academic terms or monthly payments that are synchronized with your school's fee collection system.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What specific areas do the wellness checkups assess?</span>
+                        <svg class="faq-arrow h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>Our assessments cover a comprehensive wellness checklist. This includes physical and general health, vision and screen impact, oral and dental health, cognitive and study habits, emotional and mental health, and lifestyle risk factors.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>How does the program integrate with a school's existing operations?</span>
+                        <svg class="faq-arrow h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>The program is designed for seamless integration and fits into existing academic calendars without disruption. Our team handles all scheduling and sessions, minimizing disruption to school routines. It's a "plug-and-play" solution that doesn't require any infrastructure changes or technology installs.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        <span>What are the benefits for a school that partners with First Step Pediatric Wellness?</span>
+                        <svg class="faq-arrow h-6 w-6 text-gray-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+                        </svg>
+                    </button>
+                    <div class="faq-content">
+                        <p>Partnering with us helps schools enhance their reputation, stand out from competitors, and boost academic and behavioral outcomes. Our program also helps with early issue detection, increases parent satisfaction, strengthens community trust, and provides data-driven insights to guide health policies. We also offer teacher professional development, support mental health initiatives, and help with regulatory compliance.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact-us" class="content-section text-center">
+            <h2>Contact Us</h2>
+            <div class="text-lg">
+                <p>Founders: Ananthan V M & Ngamnui Wangsa</p>
+                <p>Email: <a href="mailto:firststeppediatricwellness@gmail.com" class="text-blue-600 hover:underline">firststeppediatricwellness@gmail.com</a></p>
+            </div>
+        </section>
+
+        <footer id="mainFooter" class="mt-8 pt-8 border-t-2 border-gray-200 footer">
+            <div class="md:flex md:justify-between md:items-start">
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">First Step Pediatric Wellness</h3>
+                    <p class="text-sm">First Floor, SNDR,<br>Horamavu, Bengaluru 560043</p>
+                    <p class="text-sm mt-2">Email: <a href="mailto:firststeppediatricwellness@gmail.com" class="hover:text-green-500 transition-colors">firststeppediatricwellness@gmail.com</a></p>
+                    <p class="text-sm mt-2">Contact: +91-9110865715</p>
+                </div>
+                <div class="mb-6 md:mb-0">
+                    <h3 class="text-xl font-bold mb-2">Quick Links</h3>
+                    <ul class="text-sm space-y-1">
+                        <li><a href="#landingPage" class="hover:text-green-500 transition-colors">Home</a></li>
+                        <li><a href="#about-us" class="hover:text-green-500 transition-colors">About Us</a></li>
+                        <li><a href="#our-programs" class="hover:text-green-500 transition-colors">Our Programs</a></li>
+                        <li><a href="#faq" class="hover:text-green-500 transition-colors">FAQ</a></li>
+                        <li><a href="#contact-us" class="hover:text-green-500 transition-colors">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="text-center mt-8 text-sm">
+                &copy; 2024 First Step Pediatric Wellness. All Rights Reserved.
+            </div>
+        </footer>
+    </div>
+
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <h3>Enter Credentials</h3>
+            <div class="form-field">
+                <label for="emailInput" class="form-label">Email ID:</label>
+                <input type="email" id="emailInput" class="form-input" required>
+            </div>
+            <div class="form-field">
+                <label for="passwordInput" class="form-label">Password:</label>
+                <div class="relative">
+                    <input type="password" id="passwordInput" class="form-input w-full" required>
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="h-5 w-5 toggle-password absolute right-2 top-1/2 -translate-y-1/2" id="togglePassword">
+                        <path id="eyeIconPath" stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.577 3.01 9.964 7.822a.99.99 0 0 1 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.577-3.01-9.964-7.822Z" />
+                        <path id="eyeIconPathInner" stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
+                    </svg>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button id="cancelAuthBtn" type="button" class="print-button bg-gray-500 hover:bg-gray-700">Cancel</button>
+                <button id="submitAuthBtn" type="button" class="submit-button">Submit</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="assessmentPage" class="container hidden">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800 form-intro">First Step Pediatric Wellness</h1>
+        <p class="text-center text-gray-600 mb-8 form-intro">Please provide the requested details and answer the following questions. Your responses will help assess various aspects of health and well-being.</p>
+
+        <div id="errorMessage" class="error-message hidden"></div>
+        
+        <form id="assessmentForm" class="space-y-6">
+            <div class="question-group">
+                <h2 class="section-title">Personal & Health Details</h2>
+                <div class="grid-cols-2">
+                    <div class="form-field">
+                        <label for="dateOfTest" class="form-label">Date of Test:</label>
+                        <input type="date" id="dateOfTest" name="dateOfTest" class="form-input" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="studentName" class="form-label">Student's Name:</label>
+                        <input type="text" id="studentName" name="studentName" class="form-input" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="class" class="form-label">Class:</label>
+                        <input type="text" id="class" name="class" class="form-input" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="section" class="form-label">Section:</label>
+                        <input type="text" id="section" name="section" class="form-input" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="dateOfBirth" class="form-label">Date of Birth:</label>
+                        <input type="date" id="dateOfBirth" name="dateOfBirth" class="form-input" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="age" class="form-label">Age:</label>
+                        <input type="number" id="age" name="age" class="form-input" min="0" max="150" required>
+                    </div>
+                    <div class="form-field col-span-2">
+                        <label for="schoolName" class="form-label">School Name:</label>
+                        <input type="text" id="schoolName" name="schoolName" class="form-input" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="height" class="form-label">Height (cm):</label>
+                        <input type="number" id="height" name="height" class="form-input" step="0.1" min="50" max="250" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="weight" class="form-label">Weight (kg):</label>
+                        <input type="number" id="weight" name="weight" class="form-input" step="0.1" min="10" max="200" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="eyechart" class="form-label">Eyechart (Snellen result e.g., 20/20):</label>
+                        <input type="text" id="eyechart" name="eyechart" class="form-input" placeholder="e.g., 20/20" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="screenTime" class="form-label">Screen Time (hours/day):</label>
+                        <input type="number" id="screenTime" name="screenTime" class="form-input" min="0" step="0.5" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="brushingHabits" class="form-label">Brushing Habits:</label>
+                        <select id="brushingHabits" name="brushingHabits" class="form-select" required>
+                            <option value="">Select option</option>
+                            <option value="Good (Brushing twice a day)">Good (Brushing twice a day)</option>
+                            <option value="Require improvement">Require improvement</option>
+                        </select>
+                    </div>
+                    <div class="form-field">
+                        <label for="bp" class="form-label">Blood Pressure (BP) (e.g., 120/80):</label>
+                        <input type="text" id="bp" name="bp" class="form-input" placeholder="e.g., 120/80" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="spo2" class="form-label">SpO2 (%):</label>
+                        <input type="number" id="spo2" name="spo2" class="form-input" min="0" max="100" required>
+                    </div>
+                    <div class="form-field">
+                        <label for="sleep" class="form-label">Sleep:</label>
+                        <select id="sleep" name="sleep" class="form-select" required>
+                            <option value="">Select option</option>
+                            <option value="Adequate">Adequate (7-9 hours/night)</option>
+                            <option value="Not meeting 7 hours of sleep">Not meeting 7 hours of sleep</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-group">
+                <h2 class="section-title">Subjective Well-Being Scale (SWB)</h2>
+                <p class="text-gray-600 text-sm mb-4">Rate each statement from 1 (Strongly Disagree) to 5 (Strongly Agree).</p>
+                <div class="space-y-4">
+                    <div class="question-item">
+                        <p class="question-label">I feel happy most of the time.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q1" value="1" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q1" value="2"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q1" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q1" value="4"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q1" value="5"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I often feel joyful and content.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q2" value="1" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q2" value="2"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q2" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q2" value="4"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q2" value="5"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I have positive feelings about my life.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q3" value="1" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q3" value="2"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q3" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q3" value="4"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q3" value="5"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I enjoy the little things in life.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q4" value="1" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q4" value="2"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q4" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q4" value="4"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q4" value="5"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I often feel sad or down.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q5" value="5" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q5" value="4"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q5" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q5" value="2"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q5" value="1"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I experience feelings of loneliness frequently.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q6" value="5" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q6" value="4"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q6" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q6" value="2"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q6" value="1"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I often feel anxious or worried.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q7" value="5" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q7" value="4"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q7" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q7" value="2"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q7" value="1"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I feel frustrated or angry often.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q8" value="5" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q8" value="4"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q8" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q8" value="2"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q8" value="1"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I am satisfied with my life as a whole.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q9" value="1" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q9" value="2"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q9" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q9" value="4"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q9" value="5"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I am happy with my school life.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q10" value="1" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q10" value="2"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q10" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q10" value="4"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q10" value="5"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I am satisfied with my relationships with family and friends.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q11" value="1" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q11" value="2"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q11" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q11" value="4"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q11" value="5"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">Overall, I feel good about my life.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="aswb_q12" value="1" required> <span class="ml-2">1 - Strongly Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q12" value="2"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q12" value="3"> <span class="ml-2">3 - Neutral</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q12" value="4"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="aswb_q12" value="5"> <span class="ml-2">5 - Strongly Agree</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="arsQuestionSection" class="question-group">
+                <h2 class="section-title">Adolescents Resilience Scale Questionnaire (ARS)</h2>
+                <p class="text-gray-600 text-sm mb-4">Rate each statement from 1 (Never) to 5 (All the time).</p>
+                
+                <h3 class="font-semibold text-lg text-gray-700 mt-6 mb-3">SELF (22 Items)</h3>
+                <div class="ml-4 space-y-4">
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Confidence (5 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">I am confident that I can achieve what I set out to do.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q1" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q1" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q1" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q1" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q1" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I feel confident that I can handle whatever comes my way.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q2" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q2" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q2" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q2" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q2" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I am a person who can go with the flow.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q3" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q3" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q3" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q3" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q3" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I feel confident to do things by myself.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q4" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q4" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q4" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q4" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q4" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">If I have a problem, I can work it out.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q5" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q5" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q5" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q5" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q5" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Emotional Insight (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">When I am feeling down, I take extra special care of myself.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q6" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q6" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q6" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q6" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q6" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I look for what I can learn out of bad things that happen.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q7" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q7" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q7" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q7" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q7" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">If I have a problem, I know there is someone I can talk to.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q8" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q8" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q8" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q8" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q8" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">If I can't handle something, I find help.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q9" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q9" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q9" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q9" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q9" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Negative Cognition (5 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">I just can't let go of bad feelings.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q10" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q10" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q10" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q10" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q10" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I can't stop worrying about my problems.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q11" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q11" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q11" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q11" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q11" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I tend to think the worst is going to happen.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q12" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q12" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q12" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q12" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q12" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I dwell on the bad things that happen.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q13" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q13" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q13" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q13" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q13" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">My feelings are out of my control.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q14" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q14" value="4"> <span class="ml-2">2 - Disagree</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q14" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q14" value="2"> <span class="ml-2">4 - Agree</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q14" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Social Skills (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">I find it hard to express myself to others.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q15" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q15" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q15" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q15" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q15" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I can share my personal thoughts with others.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q16" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q16" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q16" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q16" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q16" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I can express my opinions when I am in a group.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q17" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q17" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q17" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q17" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q17" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I find it easy talking to people my age.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q18" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q18" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q18" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q18" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q18" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Empathy (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">I am patient with people who can't do things as well as I can.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q19" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q19" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q19" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q19" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q19" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I get frustrated when people make mistakes.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q20" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q20" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q20" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q20" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q20" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I am easily frustrated with people.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q21" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q21" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q21" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q21" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q21" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I expect people to live up to my standards.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q22" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q22" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q22" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q22" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q22" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                </div>
+                
+                <h3 class="font-semibold text-lg text-gray-700 mt-6 mb-3">FAMILY (7 Items)</h3>
+                <div class="ml-4 space-y-4">
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Connectedness (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">I do fun things with my family.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q23" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q23" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q23" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q23" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q23" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">We do things together as a family.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q24" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q24" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q24" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q24" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q24" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">My family understands my needs.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q25" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q25" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q25" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q25" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q25" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I get to spend enough time with my family.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q26" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q26" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q26" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q26" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q26" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Availability (3 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">There is someone in my family I can talk to about anything.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q27" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q27" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q27" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q27" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q27" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">If I have a problem, there is someone in my family I can talk to.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q28" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q28" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q28" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q28" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q28" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">There is someone in my family that I feel particularly close to.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q29" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q29" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q29" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q29" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q29" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="font-semibold text-lg text-gray-700 mt-6 mb-3">PEERS (8 Items)</h3>
+                <div class="ml-4 space-y-4">
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Connectedness (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">When I am down, I have friends that help cheer me up.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q30" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q30" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q30" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q30" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q30" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I have a friend I can trust with my private thoughts and feelings.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q31" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q31" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q31" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q31" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q31" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I have friends who make me laugh.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q32" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q32" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q32" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q32" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q32" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I get to spend enough time with my friends.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q33" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q33" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q33" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q33" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q33" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Availability (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">I feel left out of things.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q34" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q34" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q34" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q34" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q34" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I wish I had more friends I felt close to.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q35" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q35" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q35" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q35" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q35" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I find it hard to stay friends with people.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q36" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q36" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q36" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q36" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q36" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I am happy with my friendship group.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q37" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q37" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q37" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q37" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q37" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="font-semibold text-lg text-gray-700 mt-6 mb-3">SCHOOL (8 Items)</h3>
+                <div class="ml-4 space-y-4">
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Supportive Environment (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">My teachers are caring and supportive of me.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q38" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q38" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q38" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q38" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q38" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">My teachers provide me with extra help if I need it.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q39" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q39" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q39" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q39" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q39" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">My teachers notice when I am doing a good job and let me know.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q40" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q40" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q40" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q40" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q40" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">There is an adult at school who I could talk to if I had a personal problem.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q41" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q41" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q41" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q41" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q41" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Connectedness (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">I hate going to school.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q42" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q42" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q42" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q42" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q42" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I am bored at school.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q43" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q43" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q43" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q43" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q43" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">My teachers expect too much of me.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q44" value="5" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q44" value="4"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q44" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q44" value="2"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q44" value="1"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I enjoy going to school.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q45" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q45" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q45" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q45" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q45" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="font-semibold text-lg text-gray-700 mt-6 mb-3">COMMUNITY (4 Items)</h3>
+                <div class="ml-4 space-y-4">
+                    <h4 class="font-medium text-md text-gray-600 mb-2">Connectedness (4 Items)</h4>
+                    <div class="question-item">
+                        <p class="question-label">People in my neighbourhood are caring.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q46" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q46" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q46" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q46" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q46" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">The people in my neighbourhood treat other people fairly.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q47" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q47" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q47" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q47" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q47" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">I like my neighbourhood.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q48" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q48" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q48" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q48" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q48" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">The people in my neighbourhood look out for me.</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="ars_q49" value="1" required> <span class="ml-2">1 - Never</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q49" value="2"> <span class="ml-2">2 - Not often</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q49" value="3"> <span class="ml-2">3 - Sometimes</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q49" value="4"> <span class="ml-2">4 - Most of the time</span></label>
+                            <label class="likert-option"><input type="radio" name="ars_q49" value="5"> <span class="ml-2">5 - All the time</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="iatQuestionSection" class="question-group">
+                <h2 class="section-title">Internet Addiction Test (IAT)</h2>
+                <p class="text-gray-600 text-sm mb-4">Rate each statement from 1 (Rarely) to 5 (Always).</p>
+                <div class="space-y-4">
+                    <div class="question-item">
+                        <p class="question-label">How often do you feel preoccupied with the Internet (think about previous online activity or anticipate next online session)?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q1" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q1" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q1" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q1" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q1" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you feel that you need to use the Internet for longer and longer periods in order to feel satisfied?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q2" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q2" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q2" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q2" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q2" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often have you made repeated unsuccessful efforts to control, cut back, or stop Internet use?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q3" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q3" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q3" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q3" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q3" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you feel restless, moody, depressed, or irritable when attempting to cut down or stop Internet use?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q4" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q4" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q4" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q4" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q4" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you stay online longer than you originally intended?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q5" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q5" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q5" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q5" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q5" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often have you jeopardized or risked the loss of a significant relationship, job, educational or career opportunity because of the Internet?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q6" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q6" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q6" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q6" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q6" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often have you lied to family members, therapists, or others to conceal the extent of your involvement with the Internet?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q7" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q7" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q7" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q7" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q7" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you use the Internet as a way of escaping from problems or relieving a dysphoric mood (e.g., feelings of helplessness, guilt, anxiety, depression)?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q8" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q8" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q8" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q8" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q8" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you become defensive or secretive when anyone asks you about your Internet activity?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q9" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q9" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q9" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q9" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q9" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do your grades or school work suffer because of the amount of time you spend on the Internet?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q10" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q10" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q10" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q10" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q10" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you feel euphoric when you are online?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q11" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q11" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q11" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q11" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q11" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you find yourself thinking about the Internet when you are offline?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q12" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q12" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q12" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q12" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q12" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you become so absorbed in the Internet that you lose track of time?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q13" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q13" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q13" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q13" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q13" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you find it hard to stop using the Internet when you've been told to?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q14" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q14" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q14" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q14" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q14" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you neglect chores, family, or other responsibilities to spend more time on the Internet?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q15" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q15" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q15" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q15" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q15" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you feel you have to be online to feel happy or fulfilled?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q16" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q16" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q16" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q16" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q16" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you become easily distracted by the Internet while doing other tasks?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q17" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q17" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q17" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q17" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q17" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you choose to spend more time online instead of with friends or family?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q18" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q18" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q18" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q18" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q18" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you feel a need to check your phone or notifications while you are doing something else?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q19" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q19" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q19" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q19" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q19" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                    <div class="question-item">
+                        <p class="question-label">How often do you feel anxious or uneasy if you are unable to access the Internet?</p>
+                        <div class="likert-options">
+                            <label class="likert-option"><input type="radio" name="iat_q20" value="1" required> <span class="ml-2">1 - Rarely</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q20" value="2"> <span class="ml-2">2 - Occasionally</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q20" value="3"> <span class="ml-2">3 - Frequently</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q20" value="4"> <span class="ml-2">4 - Very Often</span></label>
+                            <label class="likert-option"><input type="radio" name="iat_q20" value="5"> <span class="ml-2">5 - Always</span></label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-button">Submit Assessment</button>
+            <button type="button" id="goBackToLanding" class="print-button bg-gray-500 hover:bg-gray-700">Go Back</button>
+        </form>
+    </div>
+
+    <div id="resultsPage" class="container hidden">
+        </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const landingPage = document.getElementById('landingPage');
+            const assessmentPage = document.getElementById('assessmentPage');
+            const resultsPage = document.getElementById('resultsPage');
+            const getCertificateBtn = document.getElementById('getCertificateBtn');
+            const goBackToLandingBtn = document.getElementById('goBackToLanding');
+            const assessmentForm = document.getElementById('assessmentForm');
+            const errorMessage = document.getElementById('errorMessage');
+            const arsQuestionSection = document.getElementById('arsQuestionSection');
+            const iatQuestionSection = document.getElementById('iatQuestionSection'); // Get IAT section
+            const ageInput = document.getElementById('age');
+            const faqQuestions = document.querySelectorAll('.faq-question');
+            
+            // Modal elements
+            const authModal = document.getElementById('authModal');
+            const emailInput = document.getElementById('emailInput');
+            const passwordInput = document.getElementById('passwordInput');
+            const submitAuthBtn = document.getElementById('submitAuthBtn');
+            const cancelAuthBtn = document.getElementById('cancelAuthBtn');
+            const togglePasswordBtn = document.getElementById('togglePassword');
+            const eyeIconPath = document.getElementById('eyeIconPath');
+            const eyeIconPathInner = document.getElementById('eyeIconPathInner');
+
+            // Hamburger menu elements
+            const hamburgerMenu = document.getElementById('hamburgerMenu');
+            const navMenu = document.getElementById('navMenu');
+            const closeMenu = document.getElementById('closeMenu');
+
+            // Set current date for the test date field
+            const dateOfTestInput = document.getElementById('dateOfTest');
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            dateOfTestInput.value = `${yyyy}-${mm}-${dd}`;
+
+            // Handle FAQ accordion functionality
+            faqQuestions.forEach(question => {
+                question.addEventListener('click', () => {
+                    const faqContent = question.nextElementSibling;
+                    const isActive = question.classList.contains('active');
+
+                    // Close all other open FAQs
+                    document.querySelectorAll('.faq-question.active').forEach(item => {
+                        if (item !== question) {
+                            item.classList.remove('active');
+                            item.nextElementSibling.classList.remove('open');
+                        }
+                    });
+
+                    // Toggle the clicked FAQ
+                    question.classList.toggle('active');
+                    faqContent.classList.toggle('open');
+                });
+            });
+
+            // Handle hamburger menu toggle
+            hamburgerMenu.addEventListener('click', () => {
+                navMenu.classList.toggle('open');
+            });
+
+            // Handle closing the hamburger menu
+            closeMenu.addEventListener('click', () => {
+                navMenu.classList.remove('open');
+            });
+            
+            // Handle navigation from menu links
+            document.querySelectorAll('#navMenu a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    const targetElement = document.getElementById(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({ behavior: 'smooth' });
+                    }
+                    navMenu.classList.remove('open');
+                });
+            });
+            
+            // Handle footer links navigation
+            document.querySelectorAll('#mainFooter a').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (link.href.startsWith(window.location.origin + '#')) {
+                        e.preventDefault();
+                        const targetId = link.getAttribute('href').substring(1);
+                        const targetElement = document.getElementById(targetId);
+                        if (targetElement) {
+                            targetElement.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                });
+            });
+
+            // Handle showing the authentication modal
+            getCertificateBtn.addEventListener('click', function() {
+                authModal.style.display = 'flex';
+            });
+            
+            // Handle submitting the authentication modal
+            submitAuthBtn.addEventListener('click', function() {
+                const email = emailInput.value.trim();
+                const password = passwordInput.value;
+                const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                if (!emailPattern.test(email)) {
+                    alert("Please enter a valid email address.");
+                    return;
+                }
+                
+                if (password === "FSPW@2020") {
+                    authModal.style.display = 'none';
+                    landingPage.classList.add('hidden');
+                    assessmentPage.classList.remove('hidden');
+                    // Reset form fields when moving to the assessment page
+                    assessmentForm.reset();
+                    arsQuestionSection.classList.add('hidden');
+                    iatQuestionSection.classList.remove('hidden'); // Ensure IAT section is visible by default
+                    document.querySelectorAll('#arsQuestionSection input[type="radio"]').forEach(radio => radio.removeAttribute('required'));
+                    document.querySelectorAll('#iatQuestionSection input[type="radio"]').forEach(radio => radio.setAttribute('required', '')); // Ensure IAT questions are required
+                    dateOfTestInput.value = `${yyyy}-${mm}-${dd}`;
+                } else {
+                    alert("Incorrect password. Please try again.");
+                }
+            });
+
+            // Handle cancelling the authentication modal
+            cancelAuthBtn.addEventListener('click', function() {
+                authModal.style.display = 'none';
+                emailInput.value = '';
+                passwordInput.value = '';
+            });
+
+            // Handle show/hide password toggle
+            togglePasswordBtn.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+
+                if (type === 'text') {
+                    eyeIconPath.setAttribute('d', 'M3.98 8.223A10.477 10.477 0 0 0 1.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.451 10.451 0 0 1 12 4.5c4.756 0 8.773 3.162 10.065 7.822a.99.99 0 0 1 0 .639C20.757 16.338 16.739 19.5 12 19.5a10.523 10.523 0 0 1-4.772-1.219m1.74-7.956a4.5 4.5 0 1 1-2.006 2.006m1.74-7.956a4.5 4.5 0 1 1-2.006 2.006');
+                    eyeIconPathInner.setAttribute('d', ''); // Hide inner circle when password is shown
+                } else {
+                    eyeIconPath.setAttribute('d', 'M2.036 12.322a1.012 1.012 0 0 1 0-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.577 3.01 9.964 7.822a.99.99 0 0 1 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.577-3.01-9.964-7.822Z" /><path id="eyeIconPathInner" stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />');
+                }
+            });
+
+            // Handle navigation from assessment back to landing page
+            goBackToLandingBtn.addEventListener('click', function() {
+                assessmentPage.classList.add('hidden');
+                landingPage.classList.remove('hidden');
+            });
+
+            // Handle dynamic ARS questions based on age
+            ageInput.addEventListener('input', function() {
+                const age = parseInt(this.value, 10);
+                if (age >= 10 && age <= 19) {
+                    arsQuestionSection.classList.remove('hidden');
+                    document.querySelectorAll('#arsQuestionSection input[type="radio"]').forEach(radio => radio.setAttribute('required', ''));
+                } else {
+                    arsQuestionSection.classList.add('hidden');
+                    document.querySelectorAll('#arsQuestionSection input[type="radio"]').forEach(radio => radio.removeAttribute('required'));
+                }
+            });
+            
+            // Handle form submission and result display
+            assessmentForm.addEventListener('submit', function(event) {
+                event.preventDefault();
+                errorMessage.classList.add('hidden');
+                
+                // Form validation logic (unchanged)
+                const formData = new FormData(assessmentForm);
+                const responses = {};
+                for (let [name, value] of formData.entries()) {
+                    responses[name] = value;
+                }
+
+                let allQuestionsAnswered = true;
+                const requiredInputs = document.querySelectorAll('#assessmentForm [required]');
+                document.querySelectorAll('.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+                document.querySelectorAll('.text-red-600').forEach(el => el.classList.remove('text-red-600'));
+                document.querySelectorAll('.question-item.border-red-500').forEach(el => el.classList.remove('border-red-500'));
+
+                requiredInputs.forEach(input => {
+                    if (input.type !== 'radio' && (!input.value || input.value.trim() === '')) {
+                        allQuestionsAnswered = false;
+                        input.classList.add('border-red-500');
+                        const label = document.querySelector(`label[for="${input.id}"]`);
+                        if (label) {
+                            label.classList.add('text-red-600');
+                        }
+                    }
+                });
+
+                document.querySelectorAll('input[type="radio"][required]').forEach(radio => {
+                    const groupName = radio.name;
+                    const isGroupAnswered = document.querySelector(`input[name="${groupName}"]:checked`);
+                    if (!isGroupAnswered) {
+                        allQuestionsAnswered = false;
+                        const questionItem = radio.closest('.question-item');
+                        if (questionItem) {
+                            questionItem.classList.add('border-red-500');
+                            questionItem.querySelector('.question-label')?.classList.add('text-red-600');
+                        }
+                    }
+                });
+                
+                if (!allQuestionsAnswered) {
+                    errorMessage.textContent = "Please fill in all required fields and answer all questions before submitting. Unanswered fields are highlighted in red.";
+                    errorMessage.classList.remove('hidden');
+                    return;
+                }
+
+                // --- Personal and Health Data Processing ---
+                const personalHealthData = {
+                    dateOfTest: responses.dateOfTest,
+                    studentName: responses.studentName,
+                    class: responses.class,
+                    section: responses.section,
+                    dateOfBirth: responses.dateOfBirth,
+                    age: responses.age,
+                    schoolName: responses.schoolName,
+                    heightCm: parseFloat(responses.height),
+                    weightKg: parseFloat(responses.weight),
+                    eyechart: responses.eyechart,
+                    screenTimeHours: parseFloat(responses.screenTime),
+                    brushingHabits: responses.brushingHabits,
+                    bp: responses.bp,
+                    spo2: parseFloat(responses.spo2),
+                    sleep: responses.sleep,
+                };
+
+                const heightM = personalHealthData.heightCm / 100;
+                const bmi = personalHealthData.weightKg / (heightM * heightM);
+                personalHealthData.bmi = parseFloat(bmi.toFixed(2));
+                let bmiInterpretation = '';
+                if (personalHealthData.bmi < 18.5) { bmiInterpretation = 'Underweight'; }
+                else if (personalHealthData.bmi >= 18.5 && personalHealthData.bmi <= 24.9) { bmiInterpretation = 'Normal Range'; }
+                else if (personalHealthData.bmi >= 25 && personalHealthData.bmi <= 29.9) { bmiInterpretation = 'Overweight'; }
+                else if (personalHealthData.bmi >= 30) { bmiInterpretation = 'Obese'; }
+                personalHealthData.bmiInterpretation = bmiInterpretation;
+
+                let bpInterpretation = '';
+                const bpParts = personalHealthData.bp.split('/');
+                const systolic = parseInt(bpParts[0]);
+                const diastolic = parseInt(bpParts[1]);
+                if (!isNaN(systolic) && !isNaN(diastolic)) {
+                    if (systolic < 90 || diastolic < 60) { bpInterpretation = 'Hypotension (< 90/60 mmHg)'; }
+                    else if (systolic >= 90 && systolic <= 120 && diastolic >= 60 && diastolic <= 80) { bpInterpretation = 'Normal Range (90/60 – 120/80 mmHg)'; }
+                    else if (systolic >= 130 || diastolic >= 80) { bpInterpretation = 'Hypertension (130/80 or higher mmHg)'; }
+                    else { bpInterpretation = 'Elevated or Borderline (Consult doctor)'; }
+                } else { bpInterpretation = 'Invalid BP format'; }
+                personalHealthData.bpInterpretation = bpInterpretation;
+
+                let spo2Interpretation = '';
+                if (personalHealthData.spo2 < 90) { spo2Interpretation = 'Requires Urgent Care (< 90% - Possible hypoxia)'; }
+                else if (personalHealthData.spo2 < 95) { spo2Interpretation = 'Possible Hypoxia (< 95%)'; }
+                else { spo2Interpretation = 'Normal (95% – 100%)'; }
+                personalHealthData.spo2Interpretation = spo2Interpretation;
+
+                let eyechartInterpretation = '';
+                const eyechartLower = personalHealthData.eyechart.toLowerCase();
+                if (eyechartLower.includes('20/20')) { eyechartInterpretation = 'Normal Vision (20/20)'; }
+                else if (eyechartLower.includes('20/25') || eyechartLower.includes('20/30') || eyechartLower.includes('20/40')) { eyechartInterpretation = 'Mild Vision Issues (20/25 – 20/40)'; }
+                else if (eyechartLower.includes('20/50') || parseFloat(eyechartLower.split('/')[1]) >= 50) { eyechartInterpretation = 'Impaired Vision (20/50 or worse)'; }
+                else { eyechartInterpretation = 'Unclassified (Input: ' + personalHealthData.eyechart + ')'; }
+                personalHealthData.eyechartInterpretation = eyechartInterpretation;
+
+                let screenTimeInterpretation = '';
+                if (personalHealthData.screenTimeHours < 2) { screenTimeInterpretation = 'Normal (< 2 hours/day recreational)'; }
+                else if (personalHealthData.screenTimeHours > 6) { screenTimeInterpretation = 'Excessive (> 6 hours/day)'; }
+                else { screenTimeInterpretation = 'Moderate (2-6 hours/day)'; }
+                personalHealthData.screenTimeInterpretation = screenTimeInterpretation;
+                
+                let sleepInterpretation = '';
+                if (personalHealthData.sleep === 'Adequate') { sleepInterpretation = 'Adequate (7 – 9 hours/night)'; }
+                else { sleepInterpretation = 'Sleep-deprived (Not meeting 7 hours of sleep)'; }
+                personalHealthData.sleepInterpretation = sleepInterpretation;
+
+                // --- Process Questionnaire Scores ---
+                const qResponses = {};
+                const questionnairePrefixes = ['aswb_q', 'ars_q', 'iat_q'];
+                for (const key in responses) {
+                    if (questionnairePrefixes.some(prefix => key.startsWith(prefix))) {
+                        qResponses[key] = parseInt(responses[key]);
+                    }
+                }
+
+                let aswbScore = 0;
+                const aswbQuestions = [
+                  { id: 'aswb_q1', reverseScore: false }, { id: 'aswb_q2', reverseScore: false }, { id: 'aswb_q3', reverseScore: false }, { id: 'aswb_q4', reverseScore: false },
+                  { id: 'aswb_q5', reverseScore: true }, { id: 'aswb_q6', reverseScore: true }, { id: 'aswb_q7', reverseScore: true }, { id: 'aswb_q8', reverseScore: true },
+                  { id: 'aswb_q9', reverseScore: false }, { id: 'aswb_q10', reverseScore: false }, { id: 'aswb_q11', reverseScore: false }, { id: 'aswb_q12', reverseScore: false },
+                ];
+                aswbQuestions.forEach(q => {
+                  const score = qResponses[q.id];
+                  if (score !== undefined) {
+                    aswbScore += q.reverseScore ? (6 - score) : score;
+                  }
+                });
+                let aswbInterpretation = aswbScore >= 31 ? 'Greater Well-Being' : 'Poor Well-Being';
+
+                let arsScore = 0;
+                const arsQuestions = [
+                    {id: 'ars_q1', reverseScore: false}, {id: 'ars_q2', reverseScore: false}, {id: 'ars_q3', reverseScore: false}, {id: 'ars_q4', reverseScore: false}, {id: 'ars_q5', reverseScore: false}, // Confidence
+                    {id: 'ars_q6', reverseScore: false}, {id: 'ars_q7', reverseScore: false}, {id: 'ars_q8', reverseScore: false}, {id: 'ars_q9', reverseScore: false}, // Emotional Insight
+                    {id: 'ars_q10', reverseScore: true}, {id: 'ars_q11', reverseScore: true}, {id: 'ars_q12', reverseScore: true}, {id: 'ars_q13', reverseScore: true}, {id: 'ars_q14', reverseScore: true}, // Negative Cognition
+                    {id: 'ars_q15', reverseScore: true}, {id: 'ars_q16', reverseScore: false}, {id: 'ars_q17', reverseScore: false}, {id: 'ars_q18', reverseScore: false}, // Social Skills
+                    {id: 'ars_q19', reverseScore: false}, {id: 'ars_q20', reverseScore: true}, {id: 'ars_q21', reverseScore: true}, {id: 'ars_q22', reverseScore: true}, // Empathy
+                    {id: 'ars_q23', reverseScore: false}, {id: 'ars_q24', reverseScore: false}, {id: 'ars_q25', reverseScore: false}, {id: 'ars_q26', reverseScore: false}, // Family Connectedness
+                    {id: 'ars_q27', reverseScore: false}, {id: 'ars_q28', reverseScore: false}, {id: 'ars_q29', reverseScore: false}, // Family Availability
+                    {id: 'ars_q30', reverseScore: false}, {id: 'ars_q31', reverseScore: false}, {id: 'ars_q32', reverseScore: false}, {id: 'ars_q33', reverseScore: false}, // Peers Connectedness
+                    {id: 'ars_q34', reverseScore: true}, {id: 'ars_q35', reverseScore: true}, {id: 'ars_q36', reverseScore: true}, {id: 'ars_q37', reverseScore: false}, // Peers Availability
+                    {id: 'ars_q38', reverseScore: false}, {id: 'ars_q39', reverseScore: false}, {id: 'ars_q40', reverseScore: false}, {id: 'ars_q41', reverseScore: false}, // School Supportive Environment
+                    {id: 'ars_q42', reverseScore: true}, {id: 'ars_q43', reverseScore: true}, {id: 'ars_q44', reverseScore: true}, {id: 'ars_q45', reverseScore: false}, // School Connectedness
+                    {id: 'ars_q46', reverseScore: false}, {id: 'ars_q47', reverseScore: false}, {id: 'ars_q48', reverseScore: false}, {id: 'ars_q49', reverseScore: false}, // Community Connectedness
+                ];
+                arsQuestions.forEach(q => {
+                  const score = qResponses[q.id];
+                  if (score !== undefined) {
+                    arsScore += q.reverseScore ? (6 - score) : score;
+                  }
+                });
+                let arsInterpretation = '';
+                if (arsScore >= 185) { arsInterpretation = 'High Resilience'; }
+                else if (arsScore >= 124) { arsInterpretation = 'Moderate Resilience'; }
+                else { arsInterpretation = 'Low Resilience'; }
+
+                let iatScore = 0;
+                for (let i = 1; i <= 20; i++) {
+                    const score = qResponses[`iat_q${i}`];
+                    if (score !== undefined) {
+                        iatScore += score;
+                    }
+                }
+                let iatInterpretation = '';
+                if (iatScore >= 80) { iatInterpretation = 'Severe addiction'; }
+                else if (iatScore >= 50) { iatInterpretation = 'Moderate addiction'; }
+                else if (iatScore >= 31) { iatInterpretation = 'Mild addiction'; }
+                else { iatInterpretation = 'Normal Internet usage'; }
+                
+                // Determine CSS class for negative interpretations
+                const getInterpretationClass = (interpretation, negativeText) => {
+                    if (Array.isArray(negativeText)) {
+                        return negativeText.includes(interpretation) ? 'text-red-600' : 'text-green-700';
+                    }
+                    return interpretation === negativeText ? 'text-red-600' : 'text-green-700';
+                };
+
+                // Generate report HTML for the results page
+                let arsResultSection = '';
+                if (parseInt(personalHealthData.age) >= 10 && parseInt(personalHealthData.age) <= 19) {
+                    arsResultSection = `
+                    <div id="arsResult" class="category-section">
+                        <h4 class="text-2xl font-semibold text-gray-800 mb-4 pb-2 border-b border-gray-300">Adolescents Resilience (ARS) Results</h4>
+                        <p class="text-lg"><strong>Score:</strong> ${arsScore} - <span class="font-bold ${getInterpretationClass(arsInterpretation, 'Low Resilience')}">${arsInterpretation}</span></p>
+                    </div>`;
+                }
+
+                let arsInterpretationSection = '';
+                if (parseInt(personalHealthData.age) >= 10 && parseInt(personalHealthData.age) <= 19) {
+                    arsInterpretationSection = `
+                    <div class="mb-6">
+                        <p class="font-bold text-lg text-gray-700">Adolescent Resilience Scale (ARS)</p>
+                        <p class="mt-2"><span class="font-semibold">Purpose:</span> This scale measures the adolescent's ability to cope with adversity, regulate emotions, and recover from stress or setbacks.</p>
+                        <p class="mt-2"><span class="font-semibold">Score Interpretation:</span></p>
+                        <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                            <li><span class="font-semibold">Low Resilience:</span> A low score indicates limited capacity to deal with emotional or environmental stressors. Adolescents may struggle with emotional regulation, have low confidence in managing stress, and lack access to effective coping mechanisms or support systems. Intervention is recommended, focusing on building emotional strength, developing coping strategies, and fostering supportive relationships.</li>
+                            <li><span class="font-semibold">Moderate Resilience:</span> A moderate score suggests the adolescent has some resilience but may not consistently manage stress effectively. They might occasionally apply coping strategies, but these may be insufficient in more challenging situations. Supportive programs and training to strengthen coping mechanisms can be helpful.</li>
+                            <li><span class="font-semibold">High Resilience:</span> A high score reflects a well-developed ability to bounce back from adversity. Adolescents in this category typically exhibit emotional maturity, optimism, adaptability, and strong problem-solving abilities. Encouraging continued development and possibly involving them in peer mentoring roles can be beneficial.</li>
+                        </ul>
+                    </div>
+                    <hr class="my-4 border-gray-300">
+                    `;
+                }
+
+                // Updated reportHtml structure for better readability and conditional coloring
+                let reportHtml = `
+                    <div id="reportContent">
+                        <h3 class="text-center font-bold text-3xl text-gray-900 mb-6">First Step Pediatric Wellness Certificate</h3>
+                        
+                        <div id="personalHealthOverviewSection" class="category-section mb-8 p-6 bg-blue-50 border border-blue-200 rounded-lg">
+                            <h4 class="text-2xl font-semibold text-blue-800 mb-4 pb-2 border-b border-blue-300">Personal & Health Overview</h4>
+                            <div class="grid md:grid-cols-2 gap-4 text-gray-700">
+                                <p><strong>Date of Test:</strong> ${personalHealthData.dateOfTest}</p>
+                                <p><strong>Student's Name:</strong> ${personalHealthData.studentName}</p>
+                                <p><strong>Class:</strong> ${personalHealthData.class}</p>
+                                <p><strong>Section:</strong> ${personalHealthData.section}</p>
+                                <p><strong>Date of Birth:</strong> ${personalHealthData.dateOfBirth}</p>
+                                <p><strong>Age:</strong> ${personalHealthData.age}</p>
+                                <p><strong>School Name:</strong> ${personalHealthData.schoolName}</p>
+                                <p><strong>Height:</strong> ${personalHealthData.heightCm} cm</p>
+                                <p><strong>Weight:</strong> ${personalHealthData.weightKg} kg</p>
+                                <p><strong>BMI:</strong> ${personalHealthData.bmi} kg/m² - <span class="font-semibold ${getInterpretationClass(personalHealthData.bmiInterpretation, ['Underweight', 'Overweight', 'Obese'])}">${personalHealthData.bmiInterpretation}</span></p>
+                                <p><strong>Blood Pressure:</strong> ${personalHealthData.bp} - <span class="font-semibold ${getInterpretationClass(personalHealthData.bpInterpretation, ['Hypotension (< 90/60 mmHg)', 'Hypertension (130/80 or higher mmHg)', 'Elevated or Borderline (Consult doctor)'])}">${personalHealthData.bpInterpretation}</span></p>
+                                <p><strong>SpO2:</strong> ${personalHealthData.spo2}% - <span class="font-semibold ${getInterpretationClass(personalHealthData.spo2Interpretation, ['Requires Urgent Care (< 90% - Possible hypoxia)', 'Possible Hypoxia (< 95%)'])}">${personalHealthData.spo2Interpretation}</span></p>
+                                <p><strong>Eyechart:</strong> ${personalHealthData.eyechart} - <span class="font-semibold ${getInterpretationClass(personalHealthData.eyechartInterpretation, ['Mild Vision Issues (20/25 – 20/40)', 'Impaired Vision (20/50 or worse)'])}">${personalHealthData.eyechartInterpretation}</span></p>
+                                <p><strong>Screen Time:</strong> ${personalHealthData.screenTimeHours} hours/day - <span class="font-semibold ${getInterpretationClass(personalHealthData.screenTimeInterpretation, 'Excessive (> 6 hours/day)')}">${personalHealthData.screenTimeInterpretation}</span></p>
+                                <p><strong>Brushing Habits:</strong> <span class="font-semibold ${getInterpretationClass(personalHealthData.brushingHabits, 'Require improvement')}">${personalHealthData.brushingHabits}</span></p>
+                                <p><strong>Sleep:</strong> <span class="font-semibold ${getInterpretationClass(personalHealthData.sleepInterpretation, 'Sleep-deprived (Not meeting 7 hours of sleep)')}">${personalHealthData.sleepInterpretation}</span></p>
+                            </div>
+                        </div>
+
+                        <div id="questionnaireResultsSection" class="category-section mb-8 p-6 bg-green-50 border border-green-200 rounded-lg">
+                            <h4 class="text-2xl font-semibold text-green-800 mb-4 pb-2 border-b border-green-300">Questionnaire Results</h4>
+                            <div class="space-y-4">
+                                <div id="aswbResult" class="bg-white p-4 rounded-md shadow-sm">
+                                    <p class="text-lg"><strong>Subjective Well-being (SWB) Score:</strong> ${aswbScore} - <span class="font-bold ${aswbInterpretation === 'Poor Well-Being' ? 'text-red-600' : 'text-blue-600'}">${aswbInterpretation}</span></p>
+                                </div>
+                                <div id="iatResult" class="bg-white p-4 rounded-md shadow-sm">
+                                    <p class="text-lg"><strong>Internet Addiction (IAT) Score:</strong> ${iatScore} - <span class="font-bold ${iatInterpretation !== 'Normal Internet usage' ? 'text-red-600' : 'text-blue-600'}">${iatInterpretation}</span></p>
+                                </div>
+                                ${arsResultSection ? `<div id="arsResult" class="bg-white p-4 rounded-md shadow-sm">${arsResultSection}</div>` : ''}
+                            </div>
+                        </div>
+
+                        <div id="scoringInterpretationSection" class="category-section mb-8 p-6 bg-yellow-50 border border-yellow-200 rounded-lg">
+                            <h4 class="text-2xl font-semibold text-yellow-800 mb-4 pb-2 border-b border-yellow-300">Assessment Scoring Interpretation</h4>
+                            
+                            <div class="mb-6 p-4 bg-white rounded-md shadow-sm">
+                                <p class="font-bold text-lg text-gray-700">Subjective Well-being (SWB)</p>
+                                <p class="mt-2"><span class="font-semibold">Purpose:</span> This scale evaluates a student's personal perception of happiness, life satisfaction, and overall emotional well-being.</p>
+                                <p class="mt-2"><span class="font-semibold">Score Interpretation:</span></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                    <li><span class="font-semibold">A higher total score on the SWB</span> indicates a greater sense of subjective well-being. Students scoring in this range are generally emotionally stable, content, and optimistic about life. They may feel supported, satisfied with their circumstances, and capable of handling life’s demands.</li>
+                                    <li><span class="font-semibold">A lower total score</span> reflects reduced well-being, which may be expressed as dissatisfaction, emotional imbalance, or ongoing distress. Students in this range might be experiencing stress, low mood, or a lack of purpose. In such cases, emotional support, counseling, and structured interventions to enhance well-being may be beneficial.</li>
+                                </ul>
+                            </div>
+                            <hr class="my-6 border-gray-300">
+
+                            ${arsInterpretationSection ? `<div class="mb-6 p-4 bg-white rounded-md shadow-sm">${arsInterpretationSection}</div><hr class="my-6 border-gray-300">` : ''}
+
+                            <div class="p-4 bg-white rounded-md shadow-sm">
+                                <p class="font-bold text-lg text-gray-700">Internet Addiction Test (IAT)</p>
+                                <p class="text-sm">Maximum Score: 100</p>
+                                <p class="mt-2"><span class="font-semibold">Purpose:</span> This test assesses the degree of internet use and its potential impact on the adolescent’s academic, social, and emotional functioning.</p>
+                                <p class="mt-2"><span class="font-semibold">Score Interpretation:</span></p>
+                                <ul class="list-disc list-inside ml-4 mt-1 space-y-1">
+                                    <li><span class="font-semibold">0 to 30 – Normal Internet Usage:</span> The adolescent uses the internet in a healthy, balanced way. There are no signs of dependency, and usage does not interfere with normal daily functioning. No intervention is required.</li>
+                                    <li><span class="font-semibold">31 to 49 – Mild Addiction:</span> The adolescent shows early signs of internet overuse. There may be some minor issues with time management or online distraction. Preventive guidance and moderation strategies are recommended.</li>
+                                    <li><span class="font-semibold">50 to 79 – Moderate Addiction:</span> Internet use begins to interfere with schoolwork, relationships, and emotional well-being. The adolescent may feel a loss of control over usage. Structured behavioral intervention and possibly parental involvement are necessary.</li>
+                                    <li><span class="font-semibold">80 to 100 – Severe Addiction:</span> Internet use is likely dominating the adolescent’s lifestyle, potentially causing academic failure, social withdrawal, or psychological distress. Immediate professional evaluation and intensive intervention are strongly advised.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row gap-4 mt-8">
+                            <button id="printReportButton" class="print-button flex-1">Print / Download Report</button>
+                            <button type="button" id="goBackFromResults" class="print-button bg-gray-500 hover:bg-gray-700 flex-1">Go Back</button>
+                        </div>
+                    </div>
+                `;
+                resultsPage.innerHTML = reportHtml;
+                assessmentPage.classList.add('hidden');
+                resultsPage.classList.remove('hidden');
+
+                // Add event listener for the new "Go Back" button on the results page
+                document.getElementById('goBackFromResults').addEventListener('click', function() {
+                    resultsPage.classList.add('hidden');
+                    landingPage.classList.remove('hidden');
+                });
+                
+                // Add event listener for the new print button on the results page
+                document.getElementById('printReportButton').addEventListener('click', function() {
+                    generatePdf(personalHealthData, aswbScore, aswbInterpretation, arsScore, arsInterpretation, iatScore, iatInterpretation);
+                });
+            });
+
+            // PDF Generation Logic (reverted to original, simple version)
+            function generatePdf(personalData, aswbScore, aswbInterpretation, arsScore, arsInterpretation, iatScore, iatInterpretation) {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+                
+                let y = 20;
+                const lineHeight = 7;
+
+                // Set colors from the website's theme
+                const primaryBlue = '#1e293b';
+                const secondaryBlue = '#4338ca';
+                const grayLine = '#e2e8f0';
+
+                // Function to draw a colored background for titles
+                function drawTitleWithBackground(text, yPos, fontSize = 16) {
+                    doc.setFontSize(fontSize);
+                    const textWidth = doc.getStringUnitWidth(text) * doc.internal.getFontSize();
+                    const padding = 10;
+                    const rectX = 15;
+                    const rectY = yPos - (doc.internal.getFontSize() / 2) - 1.5;
+                    doc.setFillColor(secondaryBlue);
+                    doc.rect(rectX - 5, rectY, textWidth + padding, doc.internal.getFontSize() + 3, 'F');
+                    doc.setTextColor(255, 255, 255);
+                    doc.text(text, rectX, yPos);
+                    doc.setTextColor(primaryBlue); // Reset text color
+                    return yPos + doc.internal.getFontSize() + 5;
+                }
+
+                // Page 1: Title and Summary
+                doc.setFontSize(22);
+                doc.setTextColor(primaryBlue);
+                doc.text("First Step Pediatric Wellness Certificate", 105, y, { align: "center" });
+                y += 20;
+
+                y = drawTitleWithBackground("Personal & Health Overview", y);
+                y += 5;
+
+                doc.setFontSize(12);
+                doc.setTextColor(primaryBlue);
+                doc.text(`Date of Test: ${personalData.dateOfTest}`, 20, y);
+                y += lineHeight;
+                doc.text(`Student's Name: ${personalData.studentName}`, 20, y);
+                y += lineHeight;
+                doc.text(`Class: ${personalData.class}`, 20, y);
+                y += lineHeight;
+                doc.text(`Section: ${personalData.section}`, 20, y);
+                y += lineHeight;
+                doc.text(`Date of Birth: ${personalData.dateOfBirth}`, 20, y);
+                y += lineHeight;
+                doc.text(`Age: ${personalData.age}`, 20, y);
+                y += lineHeight;
+                doc.text(`School Name: ${personalData.schoolName}`, 20, y);
+                y += lineHeight;
+                doc.text(`Height: ${personalData.heightCm} cm`, 20, y);
+                y += lineHeight;
+                doc.text(`Weight: ${personalData.weightKg} kg`, 20, y);
+                y += lineHeight;
+                doc.text(`BMI: ${personalData.bmi} kg/m² - ${personalData.bmiInterpretation}`, 20, y);
+                y += lineHeight;
+                doc.text(`Blood Pressure: ${personalData.bp} - ${personalData.bpInterpretation}`, 20, y);
+                y += lineHeight;
+                doc.text(`SpO2: ${personalData.spo2}% - ${personalData.spo2Interpretation}`, 20, y);
+                y += lineHeight;
+                doc.text(`Eyechart: ${personalData.eyechart} - ${personalData.eyechartInterpretation}`, 20, y);
+                y += lineHeight;
+                doc.text(`Screen Time: ${personalData.screenTimeHours} hours/day - ${personalData.screenTimeInterpretation}`, 20, y);
+                y += lineHeight;
+                doc.text(`Brushing Habits: ${personalData.brushingHabits}`, 20, y);
+                y += lineHeight;
+                doc.text(`Sleep: ${personalData.sleepInterpretation}`, 20, y);
+                y += lineHeight * 2;
+
+                y = drawTitleWithBackground("Subjective Well-being (SWB) Results", y);
+                y += 5;
+                doc.setFontSize(12);
+                doc.text(`Score: ${aswbScore} - `, 20, y);
+                doc.setTextColor(secondaryBlue);
+                doc.text(`${aswbInterpretation}`, 20 + doc.getStringUnitWidth(`Score: ${aswbScore} - `) * doc.internal.getFontSize(), y);
+                doc.setTextColor(primaryBlue);
+                y += lineHeight * 2;
+
+                y = drawTitleWithBackground("Internet Addiction (IAT) Results", y);
+                y += 5;
+                doc.setFontSize(12);
+                doc.text(`Score: ${iatScore} - `, 20, y);
+                doc.setTextColor(secondaryBlue);
+                doc.text(`${iatInterpretation}`, 20 + doc.getStringUnitWidth(`Score: ${iatScore} - `) * doc.internal.getFontSize(), y);
+                doc.setTextColor(primaryBlue);
+                y += lineHeight * 2;
+
+                if (parseInt(personalData.age) >= 10 && parseInt(personalData.age) <= 19) {
+                    y = drawTitleWithBackground("Adolescents Resilience (ARS) Results", y);
+                    y += 5;
+                    doc.setFontSize(12);
+                    doc.text(`Score: ${arsScore} - `, 20, y);
+                    doc.setTextColor(secondaryBlue);
+                    doc.text(`${arsInterpretation}`, 20 + doc.getStringUnitWidth(`Score: ${arsScore} - `) * doc.internal.getFontSize(), y);
+                    doc.setTextColor(primaryBlue);
+                    y += lineHeight * 2;
+                }
+
+                doc.addPage();
+                y = 20;
+
+                y = drawTitleWithBackground("Assessment Scoring Interpretation", y);
+                y += 5;
+                
+                y = drawTitleWithBackground("Subjective Well-being (SWB)", y, 14);
+                y += 5;
+
+                doc.setFontSize(10);
+                doc.text(`Total Items: 12`, 20, y);
+                y += 4;
+                doc.text(`Maximum Score: 60`, 20, y);
+                y += lineHeight;
+                doc.setTextColor(primaryBlue);
+                let text = doc.splitTextToSize(`Purpose: This scale evaluates a student's personal perception of happiness, life satisfaction, and overall emotional well-being.`, 170);
+                doc.text(text, 20, y);
+                y += text.length * 4;
+                doc.setTextColor(primaryBlue);
+                text = doc.splitTextToSize(`Score Interpretation: A higher total score on the SWB indicates a greater sense of subjective well-being. Students scoring in this range are generally emotionally stable, content, and optimistic about life. A lower total score reflects reduced well-being, which may be expressed as dissatisfaction, emotional imbalance, or ongoing distress.`, 170);
+                doc.text(text, 20, y);
+                y += text.length * 4;
+                y += 5;
+
+                if (parseInt(personalData.age) >= 10 && parseInt(personalData.age) <= 19) {
+                    y = drawTitleWithBackground("Adolescent Resilience Scale (ARS)", y, 14);
+                    y += 5;
+                    doc.setFontSize(10);
+                    doc.setTextColor(primaryBlue);
+                    text = doc.splitTextToSize(`Purpose: This scale measures the adolescent's ability to cope with adversity, regulate emotions, and recover from stress or setbacks.`, 170);
+                    doc.text(text, 20, y);
+                    y += text.length * 4;
+                    doc.setTextColor(primaryBlue);
+                    text = doc.splitTextToSize(`Score Interpretation: Low Resilience (score < 124) indicates limited capacity to deal with emotional or environmental stressors. Moderate Resilience (124-184) suggests some resilience, but may not consistently manage stress effectively. High Resilience (score > 185) reflects a well-developed ability to bounce back from adversity.`, 170);
+                    doc.text(text, 20, y);
+                    y += text.length * 4;
+                    y += 5;
+                }
+
+                y = drawTitleWithBackground("Internet Addiction Test (IAT)", y, 14);
+                y += 5;
+                doc.setFontSize(10);
+                doc.setTextColor(primaryBlue);
+                doc.text(`Maximum Score: 100`, 20, y);
+                y += 4;
+                doc.setTextColor(primaryBlue);
+                text = doc.splitTextToSize(`Purpose: This test assesses the degree of internet use and its potential impact on the adolescent’s academic, social, and emotional functioning.`, 170);
+                doc.text(text, 20, y);
+                y += text.length * 4;
+                doc.setTextColor(primaryBlue);
+                text = doc.splitTextToSize(`Score Interpretation: 0 to 30 is Normal Internet Usage. 31 to 49 is Mild Addiction. 50 to 79 is Moderate Addiction. 80 to 100 is Severe Addiction, which requires professional evaluation.`, 170);
+                doc.text(text, 20, y);
+                y += text.length * 4;
+                y += 5;
+                
+                doc.save("Paediatric_Wellness_Report.pdf");
+            }
+        });
+    </script>
+</body>
+</html>
